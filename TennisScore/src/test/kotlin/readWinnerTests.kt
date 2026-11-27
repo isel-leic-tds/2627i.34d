@@ -1,5 +1,5 @@
 import pt.isel.tds.readWinner
-import pt.isel.tds.trivial.Player
+import pt.isel.tds.OO.Player
 import kotlin.test.*
 
 class readWinnerTests {

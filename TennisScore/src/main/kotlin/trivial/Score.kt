@@ -8,23 +8,24 @@ enum class Player {
 fun String.toPlayerOrNull(): Player? = Player.entries.firstOrNull { it.name == this}
 fun String.toPlayer(): Player = requireNotNull(toPlayerOrNull())
 
-private val ValidPoints = listOf(0, 15, 30, 40, 45)
+enum class Points(val value: Int) {
+    LOVE(0), FIFTEEN(15), THIRTY(30), FORTY(40), GAME(45);
+    override fun toString() = value.toString()
+}
 
-class Score(val pointsA: Int, val pointsB: Int) {
+private fun Points.next() = Points.entries[ordinal + 1]
 
-    init {
-        require(pointsA in ValidPoints && pointsB in ValidPoints)
-    }
+class Score(val pointsA: Points, val pointsB: Points) {
 
     val isGame: Boolean get() =
-        (pointsA == 45 && pointsB < 40) || (pointsB == 45 && pointsA < 40)
+        (pointsA == Points.GAME && pointsB < Points.FORTY) || (pointsB == Points.GAME && pointsA < Points.FORTY)
     private val isDeuce: Boolean get() =
-        pointsA == 40 && pointsB == 40
+        pointsA == Points.FORTY && pointsB == Points.FORTY
     private val isAdvantage: Boolean get() =
-        (pointsA == 45 && pointsB == 40) || (pointsB == 45 && pointsA == 40)
+        (pointsA == Points.GAME && pointsB == Points.FORTY) || (pointsB == Points.GAME && pointsA == Points.FORTY)
     private val playerWith45 get() = when {
-        pointsA == 45 -> Player.A
-        pointsB == 45 -> Player.B
+        pointsA == Points.GAME -> Player.A
+        pointsB == Points.GAME -> Player.B
         else -> error("Invalid Score")
     }
     override fun toString(): String = when {
@@ -36,14 +37,14 @@ class Score(val pointsA: Int, val pointsB: Int) {
     fun next(winner: Player): Score = when {
         isGame -> error("Game is already over")
         isAdvantage ->
-            if (winner != playerWith45) Score(40, 40)
+            if (winner != playerWith45) Score(Points.FORTY, Points.FORTY)
             else
-                if (winner == Player.A) Score(45, 0)
-                else Score(0, 45)
+                if (winner == Player.A) Score(Points.GAME, Points.LOVE)
+                else Score(Points.LOVE, Points.GAME)
         winner == Player.A -> Score(pointsA.next(), pointsB)
         else -> Score(pointsA, pointsB.next())
     }
 }
 
-private fun Int.next() = ValidPoints[ValidPoints.indexOf(this) + 1]
-val InitialScore = Score(0, 0)
+
+val InitialScore = Score(Points.LOVE, Points.LOVE)

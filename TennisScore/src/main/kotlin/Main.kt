@@ -1,6 +1,6 @@
 package pt.isel.tds
 
-import pt.isel.tds.trivial.*
+import pt.isel.tds.OO.*
 
 fun readWinner(input: ()->String = ::readln): Player {
 
