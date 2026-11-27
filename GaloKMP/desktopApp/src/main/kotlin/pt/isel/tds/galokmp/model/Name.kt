@@ -6,10 +6,10 @@ value class Name(val name: String) {
         require(isValid(name)) { "Name $name is not valid" }
     }
     override fun toString() = name
-    companion object {
+    //companion object {
         fun isValid(name: String): Boolean {
 
             return name.isNotBlank() && name.all { it.isLetterOrDigit() }
         }
-    }
+    //}
 }
