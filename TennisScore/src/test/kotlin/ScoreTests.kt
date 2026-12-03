@@ -1,4 +1,4 @@
-import pt.isel.tds.OO.*
+import pt.isel.tds.FP.*
 import kotlin.test.*
 
 fun Score.next(sequence: String) =
