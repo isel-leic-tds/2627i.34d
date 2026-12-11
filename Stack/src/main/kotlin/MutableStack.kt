@@ -2,13 +2,15 @@
 
 class MutableStack<T> {
 
-    val values: MutableList<T> = mutableListOf()
+    private class Node<E>(val elem: E, var next: Node<E>?)
+    private var topElementOrNull: Node<T>? = null
+    private val topElement: Node<T>
+        get() = topElementOrNull ?: throw NoSuchElementException("Stack is empty")
 
     fun push(elem: T) {
-       values.add(elem)
+       topElementOrNull = Node(elem, topElementOrNull)
     }
-    fun pop(): T = top.also { values.removeLast() }
-    fun isEmpty() = values.isEmpty()
-
-    val top: T get() = values.last()
+    fun pop(): T = top.also { topElementOrNull = topElementOrNull?.next }
+    fun isEmpty() = topElementOrNull == null
+    val top: T get() = topElement.elem
 }
